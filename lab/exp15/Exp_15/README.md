@@ -2,11 +2,11 @@
 
 ## Features Implemented
 1. **CRUD Operations (`todo/views.py`, `todo/models.py`):** Create, list, toggle completion, and delete tasks persisted in SQLite (`db.sqlite3`).
-2. **Static Files (`todo/static/todo/style.css`):** Configured and loaded via `{% load static %}` and `{% static 'todo/style.css' %}`.
+2. **Static Files (`todo/static/todo/style.css`):** Configured and loaded in `base.html` using Django's `static` template tag.
 3. **Template Inheritance & Partials (`todo/templates/todo/`):**
-   - `base.html` defines the shared layout and `{% block title %}` / `{% block content %}` placeholders.
-   - `task_list.html` and `add_task.html` inherit from `base.html` using `{% extends 'todo/base.html' %}`.
-   - Reusable `partials/navbar.html` and `partials/footer.html` components are embedded using `{% include %}`.
+   - `base.html` defines the shared layout along with `title` and `content` template blocks.
+   - `task_list.html` and `add_task.html` inherit from `base.html` using Django template extension.
+   - Reusable `partials/navbar.html` and `partials/footer.html` components are embedded using template inclusion.
 
 ## Run Instructions
 ~~~bash
