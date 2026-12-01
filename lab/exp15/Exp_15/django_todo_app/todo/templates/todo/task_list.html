@@ -1,0 +1,26 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}To-Do List{% endblock %}
+
+{% block content %}
+<h2>Tasks</h2>
+<ul>
+    {% for task in tasks %}
+    <li>
+        <span>
+            {% if task.completed %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+        </span>
+        <span class="actions">
+            <a href="{% url 'toggle_task' task.id %}">Toggle</a>
+            <a href="{% url 'delete_task' task.id %}">Delete</a>
+        </span>
+    </li>
+    {% empty %}
+    <li>No tasks yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
